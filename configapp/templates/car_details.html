@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>{{ car.brand }} {{ car.model }} ({{ car.year }})</h2>
+<p>Narxi: {{ car.price }} USD</p>
+
+<h3>Texnik ma’lumotlar (Info jadvalidan):</h3>
+<ul>
+  {% for i in info %}
+    <li>Acceleration: {{ i.accelaration }}</li>
+    <li>Horse Power: {{ i.horse_power }}</li>
+    <li>Petrol Type: {{ i.petrol_type }}</li>
+    <li>Fuel Consumption: {{ i.fuel_consuption }}</li>
+  {% empty %}
+    <li>Bu mashina uchun info mavjud emas</li>
+    <a href="{% url 'download_car_info' car.id %}">
+  <button>📥 Download Info (PDF)</button>
+</a>
+  {% endfor %}
+
+</ul>
+</body>
+</html>

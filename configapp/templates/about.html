@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+  <h1>Avtosalonlar</h1>
+    <ul>
+        {% for salon in avtosalonlar %}
+            <li>{{ salon.title }} - {{ salon.adress }} - {{ salon.phone_numbers }}</li>
+        {% empty %}
+            <li>Hozircha ma'lumot yo‘q</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
