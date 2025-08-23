@@ -17,11 +17,12 @@
     <li>Fuel Consumption: {{ i.fuel_consuption }}</li>
   {% empty %}
     <li>Bu mashina uchun info mavjud emas</li>
-    <a href="{% url 'download_car_info' car.id %}">
-  <button>📥 Download Info (PDF)</button>
-</a>
+
   {% endfor %}
 
 </ul>
+ <a href="{% url 'download_car_info' car.id %}">
+  <button> Download Info (PDF)</button>
+</a>
 </body>
 </html>
